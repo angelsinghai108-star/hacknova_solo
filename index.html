@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Capital Exchange</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    button {
+      width: 100%;
+      padding: 10px 14px;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background-color 0.15s ease;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    ul.list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    ul.list li {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+    }
+
+    .badge {
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .matches-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .matches-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .match-item {
+      background: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      color: var(--success-text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Human Capital Exchange</h1>
+      <p>Match skilled talent with employer opportunities based on skill and hourly budget</p>
+    </header>
+
+    <div class="grid">
+      <!-- Candidate Section -->
+      <div class="card">
+        <h2>Add Candidate</h2>
+        <form id="candidateForm">
+          <div class="form-group">
+            <label for="candName">Candidate Name</label>
+            <input type="text" id="candName" placeholder="e.g., Rohan" required />
+          </div>
+          <div class="form-group">
+            <label for="candSkill">Primary Skill</label>
+            <input type="text" id="candSkill" placeholder="e.g., Python" required />
+          </div>
+          <div class="form-group">
+            <label for="candRate">Minimum Hourly Rate ($/hr)</label>
+            <input type="number" id="candRate" min="1" placeholder="e.g., 45" required />
+          </div>
+          <button type="submit">Add Candidate</button>
+        </form>
+        <ul class="list" id="candidateList"></ul>
+      </div>
+
+      <!-- Employer Job Section -->
+      <div class="card">
+        <h2>Post Employer Job</h2>
+        <form id="jobForm">
+          <div class="form-group">
+            <label for="compName">Company Name</label>
+            <input type="text" id="compName" placeholder="e.g., Infosys" required />
+          </div>
+          <div class="form-group">
+            <label for="reqSkill">Required Skill</label>
+            <input type="text" id="reqSkill" placeholder="e.g., Python" required />
+          </div>
+          <div class="form-group">
+            <label for="maxBudget">Max Hourly Budget ($/hr)</label>
+            <input type="number" id="maxBudget" min="1" placeholder="e.g., 60" required />
+          </div>
+          <button type="submit">Post Job</button>
+        </form>
+        <ul class="list" id="jobList"></ul>
+      </div>
+    </div>
+
+    <!-- Live Matches Section -->
+    <div class="matches-card">
+      <h2>Live Talent Matches</h2>
+      <div id="matchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    class TalentExchange {
+      constructor() {
+        this.candidates = [];
+        this.employers = [];
+      }
+
+      addCandidate(name, skill, minRate) {
+        this.candidates.push({
+          name: name.trim(),
+          skill: skill.trim().toLowerCase(),
+          rate: Number(minRate)
+        });
+      }
+
+      addJob(company, requiredSkill, maxBudget) {
+        this.employers.push({
+          company: company.trim(),
+          skill: requiredSkill.trim().toLowerCase(),
+          budget: Number(maxBudget)
+        });
+      }
+
+      matchTalent() {
+        const matches = [];
+        for (const job of this.employers) {
+          for (const candidate of this.candidates) {
+            if (candidate.skill === job.skill && candidate.rate <= job.budget) {
+              matches.push(
+                `Match: <strong>${candidate.name}</strong> (${candidate.skill}) &rarr; <strong>${job.company}</strong> at <strong>$${candidate.rate}/hr</strong> (Budget: $${job.budget}/hr)`
+              );
+            }
+          }
+        }
+        return matches;
+      }
+    }
+
+    // Initialize with your example data
+    const hce = new TalentExchange();
+    hce.addCandidate("Aarav", "Python", 45);
+    hce.addCandidate("Priya", "Data Analysis", 50);
+    hce.addJob("TechCorp", "Python", 60);
+
+    function render() {
+      const candidateList = document.getElementById("candidateList");
+      const jobList = document.getElementById("jobList");
+      const matchResults = document.getElementById("matchResults");
+
+      candidateList.innerHTML = hce.candidates
+        .map(
+          (c) =>
+            `<li><span><strong>${c.name}</strong> &bull; $${c.rate}/hr</span><span class="badge">${c.skill}</span></li>`
+        )
+        .join("");
+
+      jobList.innerHTML = hce.employers
+        .map(
+          (j) =>
+            `<li><span><strong>${j.company}</strong> &bull; Up to $${j.budget}/hr</span><span class="badge">${j.skill}</span></li>`
+        )
+        .join("");
+
+      const matches = hce.matchTalent();
+      if (matches.length === 0) {
+        matchResults.innerHTML = `<p class="empty-state">No matching candidates found yet. Add a candidate or job with matching skills and compatible rates.</p>`;
+      } else {
+        matchResults.innerHTML = matches
+          .map((m) => `<div class="match-item">${m}</div>`)
+          .join("");
+      }
+    }
+
+    document.getElementById("candidateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hce.addCandidate(
+        document.getElementById("candName").value,
+        document.getElementById("candSkill").value,
+        document.getElementById("candRate").value
+      );
+      e.target.reset();
+      render();
+    });
+
+    document.getElementById("jobForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hce.addJob(
+        document.getElementById("compName").value,
+        document.getElementById("reqSkill").value,
+        document.getElementById("maxBudget").value
+      );
+      e.target.reset();
+      render();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
